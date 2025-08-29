@@ -1,4 +1,4 @@
-const http = require('http');
+import { createServer } from 'http';
 
 const FULL_NAME = "Sounak Shome";
 const DOB = "06072004";
@@ -25,7 +25,7 @@ function altCap(str) {
   return result;
 }
 
-const server = http.createServer((req, res) => {
+const server = createServer((req, res) => {
   if (req.method === 'POST' && req.url === '/bfhl') {
     let body = '';
     req.on('data', chunk => {
